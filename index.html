@@ -494,6 +494,7 @@
   .pd-price s{color:var(--muted);font-size:17px}
   .pd-eco{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:#DDF3E6;color:#1F6B45;padding:4px 9px;border-radius:6px}
   .pd-eco:empty{display:none}
+  .pd-eco.un{background:none;color:var(--muted);text-transform:none;letter-spacing:0;font-size:16px;font-weight:400;padding:0}
   .pd-pay{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
   .pd-pay span:first-child{color:var(--verde);font-weight:600}
   .pd-checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
@@ -556,6 +557,7 @@
   .item-body{flex-grow:1;display:grid;gap:2px}
   .item-qty{display:flex;align-items:center;gap:6px;margin-top:4px}
   .item-qty button{width:32px;height:32px;border:1px solid var(--linha);border-radius:16px;background:#fff;cursor:pointer}
+  .pedido-min{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--laranja);background:#FFF4E5;border-radius:8px;font-size:14px;line-height:1.45}
   .remove{width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;flex-shrink:0}
   .empty{text-align:center;padding:40px 20px;background:#fff;border:1px dashed var(--campo);border-radius:16px;display:grid;gap:14px;justify-items:center}
   .field{display:grid;gap:4px;margin-bottom:10px}
@@ -701,7 +703,7 @@
     <section class="sec" id="criacoes">
       <div class="sec-head">
         <div><p class="eyebrow">Criar</p><h2 class="sec-title">O que a criança vai criar?</h2>
-          <p class="small" style="margin:8px 0 0;max-width:70ch">Cada atividade vem em pacotes de 12, 24 ou 36 kits: uma lembrancinha para cada convidado. A idade é a sugerida para começar: depois dela, qualquer idade aproveita.</p></div>
+          <p class="small" style="margin:8px 0 0;max-width:70ch">Você escolhe quantos kits quer: a partir de 6 de cada atividade e 12 no pedido, uma lembrancinha para cada convidado. A idade é a sugerida para começar: depois dela, qualquer idade aproveita.</p></div>
       </div>
       <div class="criacoes compacto" id="grid-criacoes"></div>
     </section>
@@ -930,8 +932,8 @@
           <h2 class="pd-h" id="p-pac-tit">Quantos convidados?</h2>
           <div class="pd-pacotes" id="p-pacotes"></div>
           <div class="pd-livre" id="p-livre" hidden>
-            <label for="p-livre-n">Quantos kits? (mínimo de 12)</label>
-            <input id="p-livre-n" type="number" min="12" step="1" inputmode="numeric" placeholder="Ex.: 16">
+            <label for="p-livre-n">Quantos kits? (mínimo de 6)</label>
+            <input id="p-livre-n" type="number" min="6" step="1" inputmode="numeric" placeholder="Ex.: 12">
           </div>
           <p class="small" id="p-pac-nota" style="margin:10px 0 0"></p>
         </div>
@@ -1005,8 +1007,8 @@
         <h2>Como pedir</h2>
         <ol>
           <li>Escolha a textura: areia, massa de EVA ou massa de modelar.</li>
-          <li>Escolha o pacote e adicione ao carrinho.</li>
-          <li>Quer mais de uma textura na mesma festa? Combine pacotes de kits diferentes.</li>
+          <li>Diga quantos kits você quer, a partir de 6, e adicione ao carrinho.</li>
+          <li>Quer mais de uma textura na mesma festa? Combine kits diferentes: o pedido precisa somar pelo menos 12.</li>
         </ol>
         <button class="cta" type="button" data-col="sensorial">Ver os kits sensoriais</button>
       </section>
@@ -1408,8 +1410,8 @@ const FOTO = {
   caixaCor:(modelo, fundo, cor) => `fotos/caixa-${modelo}-${fundo}-${cor}.jpg?v=${FOTOS_VERSAO}`
 };
 
-/* Produtos: cada criação em versão mini (lembrancinha, em pacotes) e completa (presente, por unidade).
-   Lembrancinhas: pacotes(preço por kit) de 12, 24 ou 36 kits (1, 2 ou 3 caixas de envio, com 12 caixas mini cada). O pacote é só a quantidade × o preço do kit, sem desconto.
+/* Produtos: cada criação em versão mini (lembrancinha) e completa (presente, por unidade).
+   Lembrancinhas: pacotes(preço por kit) só guarda o preço do kit; o cliente digita a quantidade (mínimo KITS_MIN de cada e PEDIDO_MIN no pedido).
    Os preços dos kits incluem R$ 2,00 por kit de reserva para o frete (frete grátis no RJ e metade, até R$ 50, nos outros estados).
    Preço por kit de acordo com a fase: A fase da descoberta (1+ a 3+) 40,99 · Mãos mais firmes (4+ a 6+) 44,99 ·
    Pequenos inventores (7+ a 9+) 49,99. Área sensorial: Massa de modelar 34,99, Areia 34,99, Massa de EVA 39,99.
@@ -1976,7 +1978,7 @@ const DATAS_AFETIVAS = [
 /* Faixa do topo. Sem campanha na lista, mostra o AVISO_FIXO (combinar pacotes por idade).
    Para voltar a contar os dias de uma data, coloque-a na lista CAMPANHAS, por exemplo:
    { nome:'Natal', data:'2026-12-25', ocasiao:'natal' }  (a faixa troca sozinha quando a data passa) */
-const AVISO_FIXO = '<b>Festa com crianças de várias idades?</b> Combine pacotes de kits diferentes, um para cada idade · Ver os kits →';
+const AVISO_FIXO = '<b>Festa com crianças de várias idades?</b> Combine kits diferentes, a partir de 6 de cada · Ver os kits →';
 const CAMPANHAS = [];
 const _hojeC = new Date(); _hojeC.setHours(0,0,0,0);
 const CAMPANHA = CAMPANHAS.find(c => new Date(c.data+'T00:00:00') >= _hojeC) || null;
@@ -2540,9 +2542,14 @@ const esc = s => String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const prod = id => PRODUTOS.find(p=>p.id===id);
 const criacaoDe = p => CRIACOES.find(c=>c.id===p.criacao);
 const porKit = o => o.preco / +o.n;
-/* Kits: além dos pacotes, o cliente pode escolher outra quantidade (mínimo de 12), pelo preço do kit */
-const KITS_MIN = 12;
+/* Kits que a criança faz: sem pacotes, o cliente digita quantos quer, pelo preço do kit.
+   Mínimo de KITS_MIN de cada kit e de PEDIDO_MIN kits somando o pedido (assim dá para misturar idades: 6 de 1+ e 6 de 4+) */
+const KITS_MIN = 6;
+const PEDIDO_MIN = 12;
 const qtdLivre = p => p.versao==='mini' && !p.porUnidade;
+/* Quantos kits de lembrancinha há no carrinho */
+const kitsNoPedido = () => carrinho.reduce((s,i)=>{ const p = prod(i.pid); return qtdLivre(p) ? s + (i.kits || +opcaoDe(p, i.opt).n) * i.qtd : s; }, 0);
+const faltaPedido = () => { const n = kitsNoPedido(); return n > 0 && n < PEDIDO_MIN ? PEDIDO_MIN - n : 0; };
 const opcaoDe = (p, oi, kits) => kits ? { nome:`${kits} kits`, n:String(kits).padStart(3,'0'), preco:Math.round(porKit(p.opcoes[0])*kits*100)/100 } : p.opcoes[oi];
 const preco = (p,oi,kits) => opcaoDe(p, oi, kits).preco;
 /* Varal: frase final, número de bandeirinhas e preço */
@@ -2589,7 +2596,7 @@ const BENEFICIOS = [
 ];
 const PASSOS = [
   ['Escolha a atividade','Dez atividades, a partir de 1 ano','<path d="M6 10h24v20H6z M6 16h24 M12 10V6 M24 10V6"/><path d="M12 22l4 4 8-8"/>'],
-  ['Diga quantas crianças','Pacotes de 12, 24 ou 36 kits, que você pode combinar por idade','<circle cx="12" cy="13" r="4"/><circle cx="24" cy="13" r="4"/><path d="M4 30c0-5 4-8 8-8s8 3 8 8 M16 30c0-5 4-8 8-8s8 3 8 8"/>'],
+  ['Diga quantas crianças','A partir de 6 de cada kit e 12 no pedido, combinando as idades','<circle cx="12" cy="13" r="4"/><circle cx="24" cy="13" r="4"/><path d="M4 30c0-5 4-8 8-8s8 3 8 8 M16 30c0-5 4-8 8-8s8 3 8 8"/>'],
   ['Envie pelo WhatsApp','Confirmamos o pedido e o pagamento','<path d="M31 18a12 12 0 0 1-17.8 10.5L5 31l2.4-7.6A12 12 0 1 1 31 18z"/><path d="M13 16h10 M13 21h6"/>'],
   ['Receba tudo pronto','É só entregar na festa','<path d="M7 16h22v15H7z M5 11h26v5H5z M18 11v20 M18 11c-3-6-9-6-9-2s6 2 9 2c3 0 9 2 9-2s-6-4-9 2"/>']
 ];
@@ -2835,7 +2842,7 @@ function abrirColecao(chave){
   let titulo='', desc='', lista=[];
   if (tipo==='criacao'){ const cr = CRIACOES.find(x=>x.id===valor); titulo=cr.titulo; desc=`${cr.desc} Idade sugerida: ${idadeTxt(cr.idade).toLowerCase()}, e depois dela qualquer idade aproveita.`; lista=PRODUTOS.filter(p=>p.criacao===valor); }
   else if (tipo==='completos'){ titulo='Presentear'; desc='As versões completas: mais material, guia com projetos e caixa com a nossa marca.'; lista=PRODUTOS.filter(p=>p.versao==='completo'); }
-  else if (tipo==='minis'){ titulo='Criar'; desc='Os kits de lembrancinha, em pacotes de 12, 24 ou 36 kits: uma criação para cada convidado, com folga para quem chegar de última hora.'; lista=PRODUTOS.filter(p=>p.versao==='mini' && !p.porUnidade); }
+  else if (tipo==='minis'){ titulo='Criar'; desc='Os kits de lembrancinha: uma criação para cada convidado, na quantidade que você precisar. A partir de 6 de cada kit e 12 no pedido.'; lista=PRODUTOS.filter(p=>p.versao==='mini' && !p.porUnidade); }
   else if (tipo==='faixa'){ const f = FAIXAS.find(x=>x.id===valor); titulo=faixaTxt(f); desc=f.texto; lista=PRODUTOS.filter(p=>{ const cr = criacaoDe(p); return !cr.linha && cr.idade>=f.de && cr.idade<=f.ate; }); }
   else if (tipo==='sensorial'){ titulo='Sentir'; desc='Materiais que só existem nesta área, cada um com uma textura: areia mágica, que escorre e molda; massa de EVA, que seca e vira uma peça leve; e massa de modelar, macia e elástica.'; lista=[...SENSORIAIS, ...PRODUTOS.filter(p=>p.sensorial)]; }
   else if (tipo==='oc'){ const o = OCASIOES.find(x=>x.id===valor); titulo=o.nome; desc=o.sub+'.'; lista=(o.produtos||[]).map(prod);
@@ -2851,7 +2858,7 @@ function abrirColecao(chave){
     desc = valor==='topo-bolo' ? 'Monte o seu topo de bolo: escolha as peças que quer, cada uma no seu palito de bambu. Depois do pedido e pagamento, você recebe a arte para aprovar.'
       : valor==='varal' ? 'Varais de bandeirinhas com a frase e a cor que você escolher. Uma bandeirinha para cada letra.'
       : `${valor==='caixas' ? 'Caixas' : valor==='toppers' ? 'Toppers' : (MOSTRAR_VARAL ? 'Caixas, toppers e varais' : 'Caixas e toppers')} com o rostinho da criança, em pacotes de 12, 24 ou 36. Depois do pedido e pagamento, você manda a foto pelo WhatsApp e recebe a arte para aprovar.`; }
-  else { titulo='Todos os kits'; desc='As nove criações, em pacotes de 12, 24 ou 36 kits.'; lista=PRODUTOS.filter(p=>!['afetiva','cuidar'].includes(p.versao)); }
+  else { titulo='Todos os kits'; desc='As nove criações. Nas lembrancinhas, a partir de 6 de cada kit e 12 no pedido.'; lista=PRODUTOS.filter(p=>!['afetiva','cuidar'].includes(p.versao)); }
   lista = lista.filter(Boolean);
   $('col-titulo').textContent = titulo; $('col-crumb').textContent = tipo==='busca' ? 'Busca' : titulo; $('col-desc').textContent = desc;
   $('col-extra').hidden = tipo!=='sensorial';
@@ -2924,7 +2931,7 @@ function fotosDe(p){
   return (p.fotos && p.fotos.length) ? p.fotos.map(src=>`<img src="${esc(src)}" alt="${esc(p.nome)}">`) : [art(p)]; }
 function abrirProduto(pid){
   const p = prod(pid), cr = criacaoDe(p), tm = temaDe(estado.tema);
-  sel = { p, opt:0, qtd:1, foto:0, livre:false, kits:null, arco: p.corArco ? 'amarelo' : null, fundo: p.modelo ? capaFundo(p) : null, cores:[CORES_CAIXA[0].id], nCores:1,
+  sel = { p, opt:0, qtd:1, foto:0, livre:qtdLivre(p), kits:null, arco: p.corArco ? 'amarelo' : null, fundo: p.modelo ? capaFundo(p) : null, cores:[CORES_CAIXA[0].id], nCores:1,
           varal: p.varal ? { frase:'parabens', nome:'', cor:'colorido' } : null,
           topo: p.escolha==='bandeirola' ? { frase:'parabens', texto:'' } : p.escolha ? { frase:p.escolha, texto:'', cor: comCorTopo(p) ? CORES_CAIXA[0].id : null } : null };
   if (tm && p.modelo){ sel.fundo = tm.fundo; sel.cores = tm.cores.slice(); sel.nCores = tm.cores.length; }
@@ -2953,6 +2960,7 @@ function abrirProduto(pid){
     ? 'Uma caixa e um topper para cada convidado, e um topo de bolo. Depois do pedido e pagamento, você manda a foto, o nome e a idade pelo WhatsApp e recebe a arte para aprovar.'
     : afetivo
     ? `Cada embalagem leva 12 ${p.plural}. Depois do pedido e pagamento, você manda a foto do rostinho pelo WhatsApp e recebe a arte para aprovar antes de imprimirmos.`
+    : qtdLivre(p) ? `Mínimo de ${KITS_MIN} de cada kit e de ${PEDIDO_MIN} kits no pedido. Convidados de várias idades? Misture os kits: por exemplo, 6 de um kit de 1+ e 6 de um kit de 4+.`
     : 'Convidados de várias idades? Leve um pacote de cada kit: é só adicionar ao carrinho e escolher outro.';
   $('p-prazo').textContent = LOJA.prazo; $('p-prazo2').textContent = LOJA.prazo + '.';
   $('p-checks').innerHTML = [cr.idade ? idadeTxt(cr.idade) : 'Sob encomenda', p.embalagem, (p.selos||[])[0]].filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');
@@ -3003,10 +3011,12 @@ function renderProduto(){
   $('p-thumbs').innerHTML = fotos.length < 2 ? '' : fotos.map((f,i)=>`<button type="button" data-foto="${i}" aria-label="Foto ${i+1}" aria-current="${i===sel.foto}">${f}</button>`).join('');
   /* Nos pacotes: preço "cheio" (pelo valor do menor pacote) riscado e a economia real */
   const base = o.cheio || porKit(p.opcoes[0]) * +o.n, eco = base > v ? Math.round((1 - v/base)*100) : 0;
-  $('p-price').textContent = brl(v);
-  $('p-de').textContent = eco ? brl(base) : '';
-  $('p-eco').textContent = eco ? `Economize ${eco}%` : '';
-  $('p-pix').textContent = LOJA.cashbackPix>0 ? `No Pix: ${brl(v*LOJA.cashbackPix/100)} de cashback` : '';
+  /* Kits sem quantidade ainda: mostra só o preço por kit (sem total grande) */
+  const soKit = qtdLivre(p) && !kitsOk, un = porKit(p.opcoes[0]);
+  $('p-price').textContent = soKit ? brl(un) : brl(v);
+  $('p-de').textContent = eco && !soKit ? brl(base) : '';
+  $('p-eco').textContent = soKit ? 'por kit' : qtdLivre(p) ? `${sel.kits} kits × ${brl(un)}` : eco ? `Economize ${eco}%` : ''; $('p-eco').classList.toggle('un', qtdLivre(p));
+  $('p-pix').textContent = LOJA.cashbackPix>0 ? `No Pix: ${brl((soKit ? un : v)*LOJA.cashbackPix/100)} de cashback${soKit ? ' por kit' : ''}` : '';
   $('p-parc').textContent = LOJA.cartao && LOJA.parcelas>1 ? `ou em até ${LOJA.parcelas}x no cartão` : '';
   $('p-parc-logo').textContent = LOJA.cartao && LOJA.parcelas>1 ? `até ${LOJA.parcelas}x` : '';
   $('p-sku').textContent = `Código: ${p.cod}-${o.n}` + (p.varal ? ` · ${brl(VARAL.preco)} por bandeirinha` : p.porUnidade ? '' : ` · ${brl(porKit(o))} por ${unidadeDe(p)}`);
@@ -3061,22 +3071,19 @@ function renderProduto(){
   }
   const ecos = p.opcoes.map(x=>{ const b = x.cheio || porKit(p.opcoes[0]) * +x.n; return b > x.preco ? Math.round((1 - x.preco/b)*100) : 0; });
   const melhor = ecos.indexOf(Math.max(...ecos));
-  $('p-pacotes').classList.toggle('com-livre', qtdLivre(p));
-  $('p-livre').hidden = !(qtdLivre(p) && sel.livre);
-  $('p-pacotes').innerHTML = p.porUnidade ? '' : p.opcoes.map((x,i)=>{
+  /* Kits que a criança faz: só o campo de quantidade, sem os cards de pacotes */
+  $('p-pacotes').hidden = qtdLivre(p);
+  $('p-livre').hidden = !qtdLivre(p);
+  $('p-pacotes').innerHTML = p.porUnidade || qtdLivre(p) ? '' : p.opcoes.map((x,i)=>{
     const b = x.cheio || porKit(p.opcoes[0]) * +x.n;
     return `<button type="button" class="pd-pac" data-so="${i}" aria-pressed="${!sel.livre && i===opt}">
       ${ecos[i] && i===melhor ? '<span class="tag-top">Melhor custo</span>' : ''}<span class="chk" aria-hidden="true"></span>
       <span class="q">${esc(x.nome)}</span><span class="v">${brl(x.preco)}${ecos[i] ? `<s>${brl(b)}</s>` : ''}</span>
-      ${ecos[i] ? `<span class="e">Economize ${ecos[i]}%</span>` : ''}<span class="pk">${brl(porKit(x))} por ${unidadeDe(p)}</span></button>`; }).join('')
-    + (qtdLivre(p) ? `<button type="button" class="pd-pac" data-so="livre" aria-pressed="${sel.livre}"><span class="chk" aria-hidden="true"></span>
-      <span class="q">${kitsOk ? `${sel.kits} kits` : 'Outra quantidade'}</span><span class="v">${kitsOk ? brl(o.preco) : 'A partir de 12'}</span>
-      <span class="pk">${brl(porKit(p.opcoes[0]))} por ${unidadeDe(p)}</span></button>` : '');
+      ${ecos[i] ? `<span class="e">Economize ${ecos[i]}%</span>` : ''}<span class="pk">${brl(porKit(x))} por ${unidadeDe(p)}</span></button>`; }).join('');
 }
 $('view-product').addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b || !sel) return;
-  if (b.dataset.so==='livre'){ sel.livre = true; renderProduto(); $('p-livre-n').focus(); return; }
-  else if (b.dataset.so){ sel.opt = +b.dataset.so; sel.livre = false; }
+  if (b.dataset.so){ sel.opt = +b.dataset.so; sel.livre = false; }
   else if (b.dataset.fundo){ sel.fundo = b.dataset.fundo; sel.foto = 0; }
   else if (b.dataset.ncores){ sel.nCores = +b.dataset.ncores; sel.cores = sel.cores.slice(0, sel.nCores); }
   else if (b.dataset.cor){ const c = b.dataset.cor;
@@ -3124,12 +3131,14 @@ $('add').onclick = ()=>{
   if (p.modelo && sel.cores.length < sel.nCores){ const f = sel.nCores - sel.cores.length;
     avisar(`Escolha mais ${f} ${f===1 ? 'cor' : 'cores'}`); return; }
   const cores = p.modelo ? sel.cores.slice() : null;
-  if (sel.livre && !(sel.kits >= KITS_MIN)){ avisar(`A quantidade mínima é de ${KITS_MIN} kits`); $('p-livre-n').focus(); return; }
+  if (sel.livre && !(sel.kits >= KITS_MIN)){ avisar(sel.kits ? `O mínimo é de ${KITS_MIN} kits` : 'Diga quantos kits você quer'); $('p-livre-n').focus(); return; }
   const kits = sel.livre ? sel.kits : null;
   const arco = p.corArco ? sel.arco : null;
-  const ex = carrinho.find(i=>i.pid===p.id && i.opt===opt && (i.kits||null)===kits && (i.arco||null)===arco && (i.msg||'')===msg && !!i.sens===sens && (i.fundo||null)===fundo && (i.cores||[]).join()===(cores||[]).join());
-  ex ? ex.qtd += qtd : carrinho.push({pid:p.id, opt, qtd, msg, sens, fundo, cores, ...(kits ? {kits} : {}), ...(arco ? {arco} : {})});
-  atualizarBadge(); avisar('Adicionado ao carrinho'); ir('cart');
+  /* O mesmo kit de novo: soma os kits na mesma linha do carrinho */
+  const ex = carrinho.find(i=>i.pid===p.id && i.opt===opt && (kits ? !!i.kits : (i.kits||null)===null) && (i.arco||null)===arco && (i.msg||'')===msg && !!i.sens===sens && (i.fundo||null)===fundo && (i.cores||[]).join()===(cores||[]).join());
+  ex ? (kits ? ex.kits = Math.min(ex.kits + kits, 9999) : ex.qtd += qtd) : carrinho.push({pid:p.id, opt, qtd, msg, sens, fundo, cores, ...(kits ? {kits} : {}), ...(arco ? {arco} : {})});
+  atualizarBadge(); const f = kits ? faltaPedido() : 0;
+  avisar(f ? `Adicionado. Faltam ${f} kits para o mínimo de ${PEDIDO_MIN} no pedido` : 'Adicionado ao carrinho'); ir('cart');
 };
 
 /* Carrinho */
@@ -3160,8 +3169,9 @@ function renderCarrinho(){
     return `<div class="item"><div class="thumb">${imagemProduto(p,false)}</div>
       <div class="item-body"><b>${esc(p.nome)}</b><span class="small">${esc(itemDet(i).join(' · '))}</span>
         <span class="sku">${sku(p,i.opt,i.kits)}</span><span style="font-weight:700">${brl(precoItem(i)*i.qtd)}</span>
-        <div class="item-qty"><button type="button" data-dec="${idx}" aria-label="Diminuir">−</button><span>${i.qtd}</span><button type="button" data-inc="${idx}" aria-label="Aumentar">+</button></div></div>
-      <button class="remove" type="button" data-rm="${idx}" aria-label="Remover ${esc(p.nome)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`; }).join('');
+        <div class="item-qty"><button type="button" data-dec="${idx}" aria-label="Diminuir">−</button><span>${i.kits ? `${i.kits} kits` : i.qtd}</span><button type="button" data-inc="${idx}" aria-label="Aumentar">+</button></div></div>
+      <button class="remove" type="button" data-rm="${idx}" aria-label="Remover ${esc(p.nome)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`; }).join('')
+    + (faltaPedido() ? `<p class="pedido-min" role="status"><b>Faltam ${faltaPedido()} kits.</b> O pedido precisa de pelo menos ${PEDIDO_MIN} kits, somando todos. Aumente a quantidade ou leve outro kit para convidados de outra idade.</p>` : '');
   const t = totais();
   $('s-sub').textContent = brl(t.sub); $('s-disc').textContent = '− '+brl(t.desc);
   $('s-disc-row').hidden = t.desc===0; $('s-total').textContent = brl(t.total);
@@ -3190,8 +3200,11 @@ const freteRegra = sub => { if (!(LOJA.freteGratisAcima > 0 && sub >= LOJA.frete
   const rj = cepNoRJ(); return rj === null ? 'beneficio' : rj ? 'gratis' : 'metade'; };
 $('c-items').addEventListener('click',e=>{
   const b = e.target.closest('button'); if(!b) return;
-  if (b.dataset.inc) carrinho[+b.dataset.inc].qtd++;
-  else if (b.dataset.dec){ const i=carrinho[+b.dataset.dec]; i.qtd>1 ? i.qtd-- : carrinho.splice(+b.dataset.dec,1); }
+  /* Kits: o + e o − mudam o número de kits, sem passar do mínimo de cada kit (para tirar, use o X) */
+  if (b.dataset.inc){ const i=carrinho[+b.dataset.inc]; i.kits ? i.kits++ : i.qtd++; }
+  else if (b.dataset.dec){ const i=carrinho[+b.dataset.dec];
+    if (i.kits){ if (i.kits > KITS_MIN) i.kits--; else { avisar(`O mínimo é de ${KITS_MIN} kits de cada. Para tirar, toque no X`); return; } }
+    else i.qtd>1 ? i.qtd-- : carrinho.splice(+b.dataset.dec,1); }
   else if (b.dataset.rm) carrinho.splice(+b.dataset.rm,1);
   else return;
   atualizarBadge(); renderCarrinho();
@@ -3278,6 +3291,7 @@ function validar(){
 }
 $('checkout').addEventListener('submit',e=>{
   e.preventDefault();
+  if (faltaPedido()){ avisar(`O pedido precisa de pelo menos ${PEDIDO_MIN} kits. Faltam ${faltaPedido()}`); $('c-items').scrollIntoView({behavior:'smooth'}); return; }
   if (!validar()) return;
   const t = totais(), pag = document.querySelector('input[name=pag]:checked').value;
   try {
@@ -3300,7 +3314,7 @@ $('checkout').addEventListener('submit',e=>{
         dataFesta, aniversariante:$('aniv').value.trim(), idade:$('idade').value, obs:$('obs').value.trim(), pagamento:pag, total:t.total, entrada:t.entrada,
         cpf:$('cpf').value, creditoUsado:t.cred, cashback:t.cash, itens }) }).catch(()=>{});
   }
-  const linhas = carrinho.map(i=>{ const p=prod(i.pid); return `• ${i.qtd}x ${p.nome} (${itemDet(i).join(', ')}) [${sku(p,i.opt,i.kits)}] — ${brl(precoItem(i)*i.qtd)}`; });
+  const linhas = carrinho.map(i=>{ const p=prod(i.pid); return `• ${i.kits ? '' : `${i.qtd}x `}${p.nome} (${itemDet(i).join(', ')}) [${sku(p,i.opt,i.kits)}] — ${brl(precoItem(i)*i.qtd)}`; });
   const msg = [
     `Olá! Quero fazer um pedido na ${LOJA.nome}:`, `Pedido ${pedido}`, '', ...linhas, '',
     `Subtotal: ${brl(t.sub)}`, t.desc>0 ? `Desconto Pix: − ${brl(t.desc)}` : null, t.cred>0 ? `Crédito de cashback usado: − ${brl(t.cred)}` : null,
@@ -3370,10 +3384,10 @@ const damCelebrar = () => PRODUTOS.filter(p=>['sazonal','natal'].includes(criaca
 
 /* Cada pergunta: texto do botão e a resposta (HTML curto). 'segue' = botões que aparecem depois da resposta. */
 const DAM_PERGUNTAS = [
-  { id:'pedir', q:'Como faço o pedido?', a:()=>`É bem simples:<ul><li>escolha o kit e o pacote (12, 24 ou 36 kits);</li><li>adicione ao carrinho e preencha os dados da festa e da entrega;</li><li>toque em <b>Finalizar pedido pelo WhatsApp</b>.</li></ul>O pedido chega para a Ingrid, que confirma tudo e envia os dados para o pagamento.` },
+  { id:'pedir', q:'Como faço o pedido?', a:()=>`É bem simples:<ul><li>escolha o kit e diga quantos você quer (a partir de 6 de cada kit e 12 no pedido);</li><li>adicione ao carrinho e preencha os dados da festa e da entrega;</li><li>toque em <b>Finalizar pedido pelo WhatsApp</b>.</li></ul>O pedido chega para a Ingrid, que confirma tudo e envia os dados para o pagamento.` },
   { id:'idade', q:'Qual kit serve para a idade da criança?', a:()=>`Escolha a idade e eu mostro o kit indicado:`, segue:()=>Array.from({length:10},(_,i)=>({ t:`${i+1} ano${i?'s':''}`, id:'idade:'+(i+1) })) },
-  { id:'misturar', q:'Posso misturar idades na mesma festa?', a:()=>`Pode! Cada kit vem em pacotes de 12, 24 ou 36, e você leva um pacote de cada kit que precisar, todos no mesmo pedido. Por exemplo: 12 kits de 3+ e 12 de 6+.<br><br>Quer misturar atividades dentro de um mesmo pacote de 12? Isso a Ingrid combina com você pelo WhatsApp.` },
-  { id:'precos', q:'Quanto custam os kits?', a:()=>`Os preços são por kit:<ul><li><b>Criar</b>, kits por idade: ${damFaixaPreco(damCriar())}</li><li><b>Sentir</b>, texturas: ${damFaixaPreco(SENSORIAIS)}</li><li><b>Celebrar</b>, datas especiais: ${damFaixaPreco(damCelebrar())}, vendidos por unidade</li></ul>Nos kits de festa, o pacote é a quantidade vezes o preço do kit: 12, 24 ou 36. O frete é confirmado pelo WhatsApp.` },
+  { id:'misturar', q:'Posso misturar idades na mesma festa?', a:()=>`Pode! Você leva a quantidade que precisar de cada kit, a partir de 6 de cada, todos no mesmo pedido. O pedido precisa somar pelo menos 12 kits. Por exemplo: 6 kits de 1+ e 6 de 4+, ou 10 de 3+ e 8 de 6+.` },
+  { id:'precos', q:'Quanto custam os kits?', a:()=>`Os preços são por kit:<ul><li><b>Criar</b>, kits por idade: ${damFaixaPreco(damCriar())}</li><li><b>Sentir</b>, texturas: ${damFaixaPreco(SENSORIAIS)}</li><li><b>Celebrar</b>, datas especiais: ${damFaixaPreco(damCelebrar())}, vendidos por unidade</li></ul>Nos kits de festa, o total é a quantidade vezes o preço do kit, a partir de 6 de cada kit e 12 no pedido. O frete é confirmado pelo WhatsApp.` },
   { id:'dentro', q:'O que vem dentro de cada kit?', a:()=>`Escolha o kit e eu abro a página com a lista completa:`, segue:()=>[...damCriar(), ...SENSORIAIS, ...damCelebrar()].map(p=>({ t:p.nome, pid:p.id })) },
   { id:'disponiveis', q:'Quais kits já estão disponíveis?', a:()=>{ const ok = PRODUTOS.filter(disponivel); return ok.length ? `Já dá para pedir:<ul>${ok.map(p=>`<li>${damKit(p)} · ${damPreco(p)}</li>`).join('')}</ul>Os outros kits estão em produção. Na página de cada um, o botão <b>Avise-me</b> manda uma mensagem para a Ingrid te chamar quando ficar pronto.` : `Os kits estão em produção. Use o botão <b>Avise-me</b> na página do kit que você quer.`; } },
   { id:'prazo', q:'Em quanto tempo fica pronto?', a:()=>`${LOJA.prazo}. Depois disso, conta o prazo da transportadora, que depende do CEP.<br><br>Para festas, peça com pelo menos <b>6 semanas de antecedência</b>.` },
