@@ -1299,7 +1299,10 @@ const CRIACOES = [
   { id:'colagem',  nome:'Corte e colagem', titulo:'Kit de corte e colagem', idade:5, cor:'#E09BBE', fundo:'#FBE9F1',
     desc:'Papéis coloridos, papel crepom, formas, tesoura sem ponta e cola para recortar e montar um cenário do jeito da criança.',
     seguranca:'Tesoura sem ponta, própria para crianças, e cola com selo do INMETRO.' },
-  { id:'mosaico',  nome:'Mosaico',  titulo:'Kit de mosaico',            idade:6, cor:'#B89B2F', fundo:'#F5EFD8',
+  { id:'marionete', nome:'Marionete', titulo:'Kit de marionete',      idade:6, cor:'#E0864A', fundo:'#FBE9DC',
+    desc:'Rolinhos de papelão, barbante e contas de madeira para a criança montar um bichinho que anda pendurado nos fios, e depois fazer mais com os rolinhos de casa.',
+    seguranca:'Contas de madeira e barbante: guarde longe de crianças menores de 3 anos. Os rolinhos do kit já vêm furados e a agulha é de plástico, sem ponta. Para furar rolinhos de casa, chame um adulto.' },
+  { id:'mosaico',  nome:'Mosaico',  titulo:'Kit de mosaico',            idade:7, cor:'#B89B2F', fundo:'#F5EFD8',
     desc:'Pastilhas coloridas para montar um porta-copos ou um espelho, peça por peça.',
     seguranca:'Tem peças pequenas. As pastilhas são de papel cartão, sem vidro.' },
   { id:'botanico', nome:'Pequeno botânico', titulo:'Kit pequeno botânico', idade:7, cor:'#6FAF5E', fundo:'#E6F2DF',
@@ -1377,7 +1380,9 @@ const CRIACOES = [
 /* Crie seu Jogo DESATIVADO (a Cerâmica passou para 9+ e a escadinha ficou com nove criações) e Biscuit DESATIVADO
    (difícil achar massa com selo do INMETRO). Os dados continuam guardados. Para reativar, tire o id da lista abaixo
    e a linha equivalente depois de PRODUTOS. */
-const CRIACOES_DESATIVADAS = ['jogo','biscuit'];
+/* Botânico desativado em 20/12/2026: a Marionete (6+) entrou na escadinha e o Mosaico passou para 7+.
+   O plantio continua na Horta das Férias. Para reativar, tire 'botanico' da lista. */
+const CRIACOES_DESATIVADAS = ['jogo','biscuit','botanico'];
 CRIACOES.splice(0, CRIACOES.length, ...CRIACOES.filter(cr=>!CRIACOES_DESATIVADAS.includes(cr.id)));
 /* Só as criações da escadinha (1+ a 9+), sem os brinquedos sensoriais */
 const ESCADA = CRIACOES.filter(cr=>!cr.linha);
@@ -1389,9 +1394,9 @@ const FAIXAS = [
   { id:'1-3', de:1, ate:3, titulo:'A fase da descoberta',
     texto:'É quando a criança descobre que a mão deixa marca: o primeiro rabisco, a primeira cor escolhida, a primeira pincelada. Não existe certo ou errado, só curiosidade e um mundo inteiro para imaginar. Por isso, nessa fase, a obra já sai pronta para a parede: com porta-retrato de madeira no Rabiscos, no Colorir e no Pintar. O que hoje parece um rabisco é a lembrança mais bonita de amanhã.' },
   { id:'4-6', de:4, ate:6, titulo:'Mãos mais firmes',
-    texto:'A criança já quer fazer sozinha, e o papel vira a matéria-prima: primeiro ela dobra com as mãos, depois recorta e cola, e por fim monta um mosaico peça por peça. Cada kit tem começo, meio e fim, e um prepara o outro. O resultado é uma obra que ela mostra com orgulho.' },
+    texto:'A criança já quer fazer sozinha, e o papel vira a matéria-prima: primeiro ela dobra com as mãos, depois recorta e cola, e por fim transforma um rolinho de papelão numa marionete que anda pendurada nos fios. Cada kit tem começo, meio e fim, e um prepara o outro. O resultado é uma obra que ela mostra com orgulho.' },
   { id:'7-9', de:7, ate:9, titulo:'Pequenos inventores',
-    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela planta e espera a semente crescer, constrói engenhocas que funcionam de verdade e, para fechar o ciclo, cria do zero uma peça de cerâmica: modela, pinta e enverniza. Do primeiro rabisco à primeira peça de cerâmica, a última obra da escadinha.' }
+    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela monta um mosaico peça por peça, com paciência, constrói engenhocas que funcionam de verdade e, para fechar o ciclo, cria do zero uma peça de cerâmica: modela, pinta e enverniza. Do primeiro rabisco à primeira peça de cerâmica, a última obra da escadinha.' }
 ];
 
 /* Fotos reais: salve o arquivo na pasta fotos/ com o nome abaixo e ele aparece sozinho no lugar da
@@ -1503,12 +1508,24 @@ const PRODUTOS = [
     selos:['Tesoura sem ponta','Caixa reciclável'],
     itens:['3 bases de papel cartão para os cenários','Moldes para recortar','Bloco de papéis coloridos e com textura','Papel crepom em várias cores','1 tesoura sem ponta','1 cola bastão e 1 cola branca','1 moldura de papel cartão A4 com espaço para o nome, a idade e a data','Guia com 3 cenários'],
     opcoes:[{nome:'1 kit', n:'001', preco:109}] },
+  { id:'marionete-mini', criacao:'marionete', versao:'mini', nome:'Marionete', cod:'MA-M',
+    embalagem:'Saquinho de algodão cru', resumo:'Um rolinho de papelão que vira um bichinho pendurado nos fios.',
+    descricao:'Dois rolinhos de papelão já furados, barbante, contas de madeira e moldes para a criança montar uma marionete: um cachorro, um tigre ou uma vaca. Ela recorta e cola as orelhas, o rabo e as manchas, passa os fios com a agulha sem ponta e amarra no palito. Depois é só fazer o bichinho andar. No cartão, a lista "comece a guardar" ensina a fazer mais marionetes com os rolinhos de casa.',
+    selos:['Usa o que tem em casa','Rolinhos já furados','Saquinho reutilizável'],
+    itens:['2 rolinhos de papelão já furados, para o corpo e a cabeça','Barbante para as pernas e os fios','4 contas de madeira para os pés','1 palito de madeira para controlar','1 agulha de plástico sem ponta','Moldes de papel colorido de 3 bichos: orelhas, rabo, língua e manchas','Olhinhos móveis','1 tesoura sem ponta','1 cola bastão','Cartão com o passo a passo e a lista "comece a guardar"'],
+    opcoes:pacotes(46.99) },
+  { id:'marionete-completo', criacao:'marionete', versao:'completo', nome:'Ateliê de Marionetes', cod:'MA-C', porUnidade:true,
+    embalagem:'Caixa kraft com a nossa marca, que vira o palco', resumo:'Três marionetes de bichinhos, e a caixa vira o palco.',
+    descricao:'Rolinhos de papelão já furados, barbante, contas de madeira e moldes para montar três marionetes: um cachorro, um tigre e uma vaca. Cada uma tem uma cruz de palitos para mexer as patas e a cabeça, e a caixa do kit vira o palco da apresentação.',
+    selos:['Três marionetes','Caixa que vira palco','Caixa reciclável'],
+    itens:['6 rolinhos de papelão já furados','Barbante','12 contas de madeira para os pés','3 cruzes de palitos de madeira para controlar','1 agulha de plástico sem ponta','Moldes de papel colorido de 3 bichos','Olhinhos móveis','1 tesoura sem ponta','1 cola bastão','Roteiro em branco para inventar a apresentação'],
+    opcoes:[{nome:'1 kit', n:'001', preco:99}] },
   { id:'mosaico-mini', criacao:'mosaico', versao:'mini', nome:'Mosaico', cod:'MO-M',
     embalagem:'Saquinho de algodão cru', resumo:'Dois mosaicos montados peça por peça.',
     descricao:'Estrelas, corações e círculos de E.V.A. já cortados, mais folhas de E.V.A. e papéis coloridos para a criança recortar os próprios quadrados e triângulos. Com eles, ela monta dois mosaicos: um porta-copos de MDF e um quadrinho na base kraft. Treina a paciência, a coordenação e as cores.',
     selos:['Peças de E.V.A. e papel, sem vidro','Tesoura sem ponta','Saquinho reutilizável'],
     itens:['Estrelas, corações e círculos de E.V.A. já cortados','Folhas de E.V.A. coloridas para recortar','Papéis coloridos para recortar quadrados e triângulos','1 porta-copos de MDF','1 base kraft para o segundo mosaico','1 tesoura sem ponta','1 cola bastão'],
-    opcoes:pacotes(46.99) },
+    opcoes:pacotes(51.99) },
   { id:'mosaico-completo', criacao:'mosaico', versao:'completo', nome:'Ateliê de Mosaico', cod:'MO-C', porUnidade:true,
     embalagem:'Caixa kraft com a nossa marca', resumo:'Um espelho e dois porta-copos em mosaico.',
     descricao:'Um espelho redondo com moldura de MDF e dois porta-copos para decorar com centenas de pastilhas. Um projeto para fazer com calma, sozinho ou em família.',
@@ -2037,7 +2054,7 @@ const GUIA_TEXTURAS = [
       toque:'Seco: papel liso e papel crepom enrugado', agua:'Não usa água', barulho:'Som de tesoura e de papel amassando', espera:'A obra fica pronta na hora' },
     { material:'Fibra de coco e sementes', criacoes:['botanico','horta'],
       toque:'Fibrosa e áspera, úmida depois de regar', agua:'Usa água para regar', barulho:'Silenciosa', espera:'A planta leva dias para nascer' },
-    { material:'Sucata de casa: caixas, rolos e tampinhas', criacoes:['engenhocas'],
+    { material:'Sucata de casa: caixas, rolos e tampinhas', criacoes:['marionete','engenhocas'],
       toque:'Secos e rígidos', agua:'Não usa água', barulho:'Som de tesoura e de papelão', espera:'Fica pronto na hora' },
     { material:'Argila', criacoes:['ceramica'],
       toque:'Fria, úmida e pesada', agua:'Usa água para modelar e para limpar', barulho:'Silenciosa', espera:'A peça seca antes de ser pintada e envernizada' } ] }
@@ -2306,6 +2323,22 @@ const CENAS = {
       s += rc(50,120,20,24,2,'#F3E4C8','stroke="#D9C49E"') + c(60,130,4,'#6FAF5E');
       s += saquinho(160,44);
     } else s += rc(130,128,30,8,1,MADEIRA) + [0,1,2,3,4,5].map(k=>`<path d="M${133+k*5} 128 v3" stroke="#8B6B45" stroke-width="1"/>`).join('');
+    return s;
+  },
+  marionete(completo){
+    let s = sombra(100,80);
+    if (completo) s += caixa(164,56);
+    /* cachorro de rolinhos de papelão pendurado num palito, com pés de contas de madeira */
+    const x = completo?78:88, AM = '#F2C14E', AM_E = '#D9A633', MAN = '#C8763A';
+    s += rc(x-36,26,76,7,3.5,MADEIRA);
+    s += `<path d="M${x-30} 33 V86 M${x+24} 33 V58" stroke="#B8A88A" stroke-width="1.3"/>`;
+    s += `<path d="M${x-44} 92 q-14 -8 -12 -22" stroke="${MAN}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    [x-36,x-26,x-2,x+8].forEach(px=>{ s += `<path d="M${px} 106 V130" stroke="#B8A88A" stroke-width="1.5"/>` + c(px,134,5,MADEIRA); });
+    s += rc(x-46,84,58,24,12,AM) + el(x+12,96,6,12,AM_E) + c(x-30,92,5,MAN) + c(x-14,100,4,MAN);
+    s += rc(x+8,58,34,30,8,AM) + el(x+14,76,5,13,MAN);
+    s += c(x+28,68,4.5,'#fff') + c(x+29,68,2,INK) + c(x+40,78,3.2,INK);
+    s += `<path d="M${x+32} 86 q4 14 10 12 q4 -2 0 -12 z" fill="#F48FB1"/>`;
+    if (!completo) s += saquinho(170,40);
     return s;
   },
   engenhocas(completo){
