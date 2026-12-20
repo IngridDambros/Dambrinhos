@@ -685,7 +685,7 @@
         <div class="hero-txt">
           <p class="eyebrow">Sem lixo no dia seguinte. Guardado como arte.</p>
           <h1>Lembrancinhas feitas pelas mãos da criança.</h1>
-          <p>Do primeiro rabisco à primeira peça de cerâmica: nove criações, a partir de 1 ano. Cada convidado leva para casa uma criação que é só dele. É brincadeira sem tela, com os materiais já dentro do kit. A embalagem leva a nossa marca e combina com qualquer tema de festa.</p>
+          <p>Do primeiro rabisco às primeiras invenções: uma criação para cada idade, a partir de 1 ano. Cada convidado leva para casa uma criação que é só dele. É brincadeira sem tela, com os materiais já dentro do kit. A embalagem leva a nossa marca e combina com qualquer tema de festa.</p>
           <div class="hero-ctas">
             <a class="cta" href="#criacoes">O que a criança vai criar?</a>
             <button class="btn-out" type="button" data-col="todos">Ver todos os kits</button>
@@ -694,7 +694,7 @@
         <div class="hero-art" id="hero-art" aria-hidden="true"></div>
       </div>
       <div class="wrap idades-wrap">
-        <p class="idades-tit">Uma atividade para cada idade, do primeiro rabisco à primeira peça de cerâmica:</p>
+        <p class="idades-tit">Uma atividade para cada idade, do primeiro rabisco às primeiras invenções:</p>
         <div class="idades" id="hero-idades"></div>
       </div>
     </section>
@@ -1314,8 +1314,9 @@ const CRIACOES = [
   { id:'jogo',     nome:'Crie seu jogo', titulo:'Kit crie seu jogo',       idade:9, cor:'#5B8FD1', fundo:'#E3EDF9',
     desc:'Um tabuleiro em branco, peões e dado de madeira e cartas para a criança inventar as regras, desenhar o caminho e jogar com os amigos.',
     seguranca:'Peões e dado de madeira são peças pequenas: guarde longe de crianças menores de 3 anos.' },
-  { id:'ceramica', nome:'Cerâmica', titulo:'Kit de cerâmica',          idade:9, cor:'#C9744B', fundo:'#F8E8DD',
-    desc:'O grande projeto: argila que seca ao ar, sem forno, para modelar uma peça de verdade do zero, pintar e envernizar. A última obra da escadinha.',
+  /* Cerâmica: saiu da escadinha (era o 9+) e foi para a área sensorial ("Sentir") em 20/12/2026 */
+  { id:'ceramica', linha:'sensorial', nome:'Cerâmica', titulo:'Kit de cerâmica',          idade:9, cor:'#C9744B', fundo:'#F8E8DD',
+    desc:'Argila fria, úmida e pesada, que seca ao ar, sem forno, para modelar uma peça de verdade do zero, pintar e envernizar.',
     seguranca:'A argila seca ao ar e não vai ao forno. A peça é decorativa e de uso seco: não serve para comida nem para água. Tinta e verniz à base de água, lacrados, com selo do INMETRO.' },
   /* Brinquedos sensoriais: ficam FORA da escadinha (linha:'sensorial') e aparecem só na área sensorial.
      São produtos certificados de fabricante, revendidos lacrados dentro da embalagem Dambrinhos. */
@@ -1333,6 +1334,9 @@ const CRIACOES = [
   { id:'fantoches', linha:'sazonal', nome:'Teatro de Fantoches', titulo:'Kit Teatro de Fantoches', idade:3, cor:'#F2A46B', fundo:'#FDEBDD',
     desc:'Saquinhos de papel que viram personagens: a criança cria os fantoches, inventa a história e a caixa do kit vira o palco.',
     seguranca:'Tudo de papel. Cola bastão e giz de cera com selo do INMETRO, indicados a partir de 3 anos. Sem tesoura: as formas já vêm recortadas.' },
+  { id:'mascaras', linha:'sazonal', nome:'Máscaras de Carnaval', titulo:'Kit Máscaras de Carnaval', idade:3, cor:'#9B6BE0', fundo:'#F0E8FB',
+    desc:'Máscaras de papel cartão já cortadas, com os olhos vazados, para a criança decorar do jeito dela e ir para o bloquinho ou a festa da escola.',
+    seguranca:'Os olhos já vêm vazados: ninguém precisa usar tesoura perto do rosto. Canetinhas e cola com selo do INMETRO, indicadas a partir de 3 anos. O elástico é só para prender a máscara no rosto: não deixe a criança brincar com ele no pescoço.' },
   /* Natal: Oficina de Cartões (o id continua "estrela" porque o resto do site usa esse nome). Antes eram enfeites de madeira,
      que saíram do site em 05/11/2026 por falta de fornecedor. Arquivos de impressão: D:\Ingrid\Oficina de Cartoes */
   { id:'estrela', linha:'natal', nome:'Oficina de Cartões', titulo:'Kit Oficina de Cartões de Natal', idade:3, cor:'#C8463A', fundo:'#F8E6E2',
@@ -1384,7 +1388,7 @@ const CRIACOES = [
    O plantio continua na Horta das Férias. Para reativar, tire 'botanico' da lista. */
 const CRIACOES_DESATIVADAS = ['jogo','biscuit','botanico'];
 CRIACOES.splice(0, CRIACOES.length, ...CRIACOES.filter(cr=>!CRIACOES_DESATIVADAS.includes(cr.id)));
-/* Só as criações da escadinha (1+ a 9+), sem os brinquedos sensoriais */
+/* Só as criações da escadinha (1+ a 8+ por enquanto; o 9+ está em aberto), sem os brinquedos sensoriais */
 const ESCADA = CRIACOES.filter(cr=>!cr.linha);
 
 /* Faixas de idade: uma seção na página inicial e uma coluna no menu "Lembrancinhas" para cada uma */
@@ -1396,7 +1400,7 @@ const FAIXAS = [
   { id:'4-6', de:4, ate:6, titulo:'Mãos mais firmes',
     texto:'A criança já quer fazer sozinha, e o papel vira a matéria-prima: primeiro ela dobra com as mãos, depois recorta e cola, e por fim monta um mosaico peça por peça. Cada kit tem começo, meio e fim, e um prepara o outro. O resultado é uma obra que ela mostra com orgulho.' },
   { id:'7-9', de:7, ate:9, titulo:'Pequenos inventores',
-    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela transforma um rolinho de papelão numa marionete que anda pendurada nos fios, constrói engenhocas que funcionam de verdade e, para fechar o ciclo, cria do zero uma peça de cerâmica: modela, pinta e enverniza. Do primeiro rabisco à primeira peça de cerâmica, a última obra da escadinha.' }
+    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela transforma um rolinho de papelão numa marionete que anda pendurada nos fios e constrói engenhocas que funcionam de verdade. É a fase das descobertas: cada kit traz um desafio, e o resultado é algo que funciona e que ela mostra para os amigos.' }
 ];
 
 /* Fotos reais: salve o arquivo na pasta fotos/ com o nome abaixo e ele aparece sozinho no lugar da
@@ -1426,7 +1430,8 @@ const VIDEOS_TOPO = ["rabiscos", "ceramica", "mosaico"];
    Lembrancinhas: pacotes(preço por kit) só guarda o preço do kit; o cliente digita a quantidade (mínimo KITS_MIN de cada e PEDIDO_MIN no pedido).
    Os preços dos kits incluem R$ 2,00 por kit de reserva para o frete (frete grátis no RJ e metade, até R$ 50, nos outros estados).
    Preço por kit de acordo com a fase: A fase da descoberta (1+ a 3+) 40,99 · Mãos mais firmes (4+ a 6+) 44,99 ·
-   Pequenos inventores (7+ a 9+) 49,99. Área sensorial: Massa de modelar 34,99, Areia 34,99, Massa de EVA 39,99.
+   Pequenos inventores (7+ a 9+) 49,99, sem a reserva do frete (decisão de 20/12/2026, para a fase ficar num valor redondo).
+   Cerâmica, agora no "Sentir", continua 51,99. Área sensorial: Massa de modelar 34,99, Areia 34,99, Massa de EVA 39,99.
    Não há desconto no Pix: quem paga no Pix ganha cashback (LOJA.cashbackPix) para a próxima compra.
    fotos: ['fotos/arquivo.jpg', ...] quando tiver fotos reais (sem fotos, mostra a ilustração).
    avaliacoes: { nota: 4.9, total: 32 } SÓ com avaliações reais. */
@@ -1525,7 +1530,7 @@ const PRODUTOS = [
     descricao:'Dois rolinhos de papelão já furados, barbante, contas de madeira e uma folha impressa com as peças de 3 bichos para a criança montar uma marionete: um cachorro, um tigre ou uma vaca. Ela recorta e cola as orelhas, o rabo e as manchas, passa os fios com a agulha sem ponta e amarra no palito. Depois é só fazer o bichinho andar. No cartão, a lista "comece a guardar" ensina a fazer mais marionetes com os rolinhos de casa.',
     selos:['Usa o que tem em casa','Rolinhos já furados','Saquinho reutilizável'],
     itens:['2 rolinhos de papelão já furados, para o corpo e a cabeça','Barbante para as pernas e os fios','4 contas de madeira para os pés','1 palito de madeira para controlar','1 agulha de plástico sem ponta','1 folha impressa com as peças de 3 bichos para recortar: cachorro, tigre e vaca','Olhinhos móveis','1 tesoura sem ponta','1 cola bastão','Cartão com o passo a passo e a lista "comece a guardar"'],
-    opcoes:pacotes(51.99) },
+    opcoes:pacotes(49.99) },
   { id:'marionete-completo', criacao:'marionete', versao:'completo', nome:'Ateliê de Marionetes', cod:'MA-C', porUnidade:true,
     embalagem:'Caixa kraft com a nossa marca, que vira o palco', resumo:'Três marionetes de bichinhos, e a caixa vira o palco.',
     descricao:'Rolinhos de papelão já furados, barbante, contas de madeira e folhas impressas com as peças para montar três marionetes: um cachorro, um tigre e uma vaca. Cada uma tem uma cruz de palitos para mexer as patas e a cabeça, e a caixa do kit vira o palco da apresentação.',
@@ -1537,7 +1542,7 @@ const PRODUTOS = [
     descricao:'Uma pastilha de fibra de coco que vira terra com um pouco de água, um vasinho biodegradável para decorar e sementes de crescimento rápido. A criança planta, rega e anota no diário do botânico o que muda a cada dia. Quando a muda crescer, o vasinho vai direto para a terra.',
     selos:['Vasinho biodegradável','Diário do botânico','Saquinho reutilizável'],
     itens:['1 pastilha de fibra de coco (vira terra com água)','1 vasinho biodegradável para decorar','1 pacotinho de sementes de crescimento rápido, lacrado','Diário do botânico para desenhar e medir o crescimento','Cartão com o passo a passo para plantar e cuidar'],
-    opcoes:pacotes(51.99) },
+    opcoes:pacotes(49.99) },
   { id:'botanico-completo', criacao:'botanico', versao:'completo', nome:'Ateliê do Botânico', cod:'BT-C', porUnidade:true,
     embalagem:'Caixa kraft com a nossa marca', resumo:'Três plantas para cultivar, com regador e diário de observação.',
     descricao:'Três vasinhos biodegradáveis, terra de fibra de coco e três tipos de sementes para comparar como cada planta cresce. Vem com regador, plaquinhas de madeira para identificar as plantas, lupa e o diário do botânico.',
@@ -1549,7 +1554,7 @@ const PRODUTOS = [
     descricao:'A gente manda as ferramentas e as ideias; a sucata vem de casa. O manual traz a lista do que começar a guardar (caixinhas, rolos, tampinhas, garrafa PET) e quatro engenhocas guiadas: um carrinho de caixinha, um telefone de copo, uma pista de bolinha na parede e um catavento. No mini caderno, a criança desenha, mede e dá nome às próprias invenções, como um inventor de verdade.',
     selos:['Usa o que tem em casa','Caderno do inventor','Saquinho reutilizável'],
     itens:['Manual do Inventor: lista "comece a guardar" e 4 engenhocas em figuras','1 mini caderno quadriculado para os projetos','1 tesoura sem ponta','1 régua de 15 cm','1 lápis','1 borracha','1 cola bastão'],
-    opcoes:pacotes(51.99) },
+    opcoes:pacotes(49.99) },
   { id:'engenhocas-completo', criacao:'engenhocas', versao:'completo', nome:'Ateliê de Engenhocas', cod:'EG-C', porUnidade:true,
     embalagem:'Caixa kraft com a nossa marca', resumo:'Catavento, periscópio e carrinho de elástico para construir.',
     descricao:'Moldes de papelão, palitos, elásticos e eixos de madeira para construir três engenhocas que funcionam: um catavento, um periscópio para espiar por cima do muro e um carrinho movido a elástico.',
@@ -1561,7 +1566,7 @@ const PRODUTOS = [
     descricao:'Um tabuleiro em branco de papel cartão, peões e dado de madeira e cartas em branco: a criança desenha o caminho, inventa os desafios e escreve as regras. Depois, é só chamar os amigos para jogar.',
     selos:['Jogar com os amigos','Peças de madeira','Saquinho reutilizável'],
     itens:['1 tabuleiro em branco de papel cartão','4 peões de madeira','1 dado de madeira','12 cartas em branco para os desafios','Cartão com ideias de regras e caminhos'],
-    opcoes:pacotes(51.99) },
+    opcoes:pacotes(49.99) },
   { id:'jogo-completo', criacao:'jogo', versao:'completo', nome:'Ateliê Crie seu Jogo', cod:'JG-C', porUnidade:true,
     embalagem:'Caixa kraft com a nossa marca', resumo:'Tabuleiro grande, peões para pintar e cartas para inventar.',
     descricao:'Um tabuleiro grande de papel cartão, peões de madeira crua para pintar, dois dados de madeira, cartas em branco e uma caixinha para guardar o jogo: a criança inventa, decora e joga com a família e os amigos.',
@@ -1607,6 +1612,13 @@ const PRODUTOS = [
     descricao:'Três saquinhos de papel, papéis coloridos, cola e giz de cera. A criança cria os personagens, com cabelo, roupa e cara de bravo ou de riso, inventa a história no roteiro em branco e apresenta a peça para a família. A caixa do kit vira o palco.',
     selos:['Edição de Dia das Crianças','Tudo de papel','A caixa vira o palco'],
     itens:['3 saquinhos de papel para os fantoches','Formas de papel colorido, já recortadas','1 cola bastão','Giz de cera 6 cores, lacrado','Roteiro em branco para inventar a história','Cartão com o passo a passo e ideias de personagens'],
+    opcoes:[{nome:'1 kit', n:'001', preco:49.99}] },
+  /* Carnaval: máscaras para decorar e usar no bloquinho */
+  { id:'mascaras-mini', criacao:'mascaras', versao:'mini', nome:'Máscaras de Carnaval', cod:'CA-U', porUnidade:true,
+    embalagem:'Caixa branca Dambrinhos com papel de seda', resumo:'Três máscaras para decorar e usar no Carnaval.',
+    descricao:'Três máscaras de papel cartão já cortadas, com os olhos vazados: um gato, um leão e uma máscara de baile. A criança decora com canetinhas, formas de papel e limpadores de cachimbo para os bigodes, prende o elástico e sai pronta para o bloquinho, a festa da escola ou o baile de Carnaval.',
+    selos:['Edição de Carnaval','Olhos já vazados','3 máscaras'],
+    itens:['3 máscaras de papel cartão já cortadas, com os olhos vazados: gato, leão e máscara de baile','Canetinhas de 6 cores, com selo do INMETRO','Formas de papel colorido, já recortadas','Limpadores de cachimbo para os bigodes','1 cola bastão, com selo do INMETRO','Elástico para prender as máscaras','Cartão com ideias para decorar'],
     opcoes:[{nome:'1 kit', n:'001', preco:49.99}] },
   { id:'estrela-mini', criacao:'estrela', versao:'mini', nome:'Oficina de Cartões', cod:'NT-M', porUnidade:true,
     embalagem:'Caixa branca Dambrinhos com papel de seda', resumo:'Dez cartões de Natal para a criança montar e dar de presente.',
@@ -1937,6 +1949,8 @@ const COMPLETOS = PRODUTOS.filter(p=>p.versao==='completo').map(p=>p.id);
 /* As datas sazonais (Páscoa, Férias, Dia das Crianças, Natal) mostram só o kit daquela data; as lembrancinhas de festa ficam em Aniversário */
 const OCASIOES = [
   { id:'aniversario', nome:'Aniversário',        sub:'Uma lembrancinha criativa para cada convidado', cor:'#FFE8A3', icone:'bolo',   produtos:MINIS },
+  { id:'carnaval',    nome:'Carnaval',           sub:'Máscaras para decorar e ir para o bloquinho',   cor:'#EDE4F6', icone:'mascara',
+    produtos:['mascaras-mini'], sazonal:true },
   { id:'pascoa',      nome:'Páscoa',             sub:'Uma Páscoa que vai além do chocolate',          cor:'#F6DDE9', icone:'ovo',
     produtos:['ninho-mini'], sazonal:true },
   { id:'ferias',      nome:'Férias',             sub:'Uma horta para cuidar o mês inteiro',            cor:'#DCEBF7', icone:'sol',
@@ -2019,7 +2033,7 @@ const COMPROMISSOS = [
    Escreva aqui SÓ o que o kit sensorial tem de verdade, e nunca prometa efeito terapêutico
    (palavras como "acalma", "trata" ou "desenvolve" podem virar propaganda enganosa pelo CDC). */
 const SENSORIAL = {
-  intro: 'Uma área pensada para crianças autistas e para todas as crianças que gostam de explorar texturas. Aqui estão materiais que só existem nesta área, cada um com uma textura diferente para a festa: a areia mágica, que escorre e molda; a massa de EVA, leve e fofa, que seca e vira uma peça leve; e a massa de modelar, macia e elástica.',
+  intro: 'Uma área pensada para crianças autistas e para todas as crianças que gostam de explorar texturas. Aqui estão materiais que só existem nesta área, cada um com uma textura diferente para a festa: a areia mágica, que escorre e molda; a massa de EVA, leve e fofa, que seca e vira uma peça leve; a massa de modelar, macia e elástica; e a argila da cerâmica, fria, úmida e pesada, que vira uma peça de verdade.',
   adaptacoes: [
     { icone:'figuras',  titulo:'Instruções em figuras',       texto:'Um passo a passo com desenhos simples, uma etapa por cartão, no lugar de texto corrido.' },
     { icone:'etapas',   titulo:'Material separado por etapa', texto:'Saquinhos numerados (1, 2, 3), para a criança saber o que vem agora e o que vem depois.' },
@@ -2042,7 +2056,9 @@ const GUIA_TEXTURAS = [
     { material:'Massa de EVA', criacoes:['eva'],
       toque:'Muito leve, fofa e macia', agua:'Não usa água', barulho:'Silenciosa', espera:'A peça precisa secar ao ar para ficar pronta' },
     { material:'Massa de modelar', criacoes:['massinha'],
-      toque:'Macia e elástica', agua:'Não usa água', barulho:'Silenciosa', espera:'Bem guardada, dá para brincar de novo' } ] },
+      toque:'Macia e elástica', agua:'Não usa água', barulho:'Silenciosa', espera:'Bem guardada, dá para brincar de novo' },
+    { material:'Argila', criacoes:['ceramica'],
+      toque:'Fria, úmida e pesada', agua:'Usa água para modelar e para limpar', barulho:'Silenciosa', espera:'A peça seca antes de ser pintada e envernizada' } ] },
   { grupo:'Nas lembrancinhas', linhas:[
     { material:'Giz de cera', criacoes:['rabiscos','colorir'],
       toque:'Seco e liso', agua:'Não usa água', barulho:'Silencioso', espera:'A obra fica pronta na hora' },
@@ -2055,9 +2071,7 @@ const GUIA_TEXTURAS = [
     { material:'Fibra de coco e sementes', criacoes:['botanico','horta'],
       toque:'Fibrosa e áspera, úmida depois de regar', agua:'Usa água para regar', barulho:'Silenciosa', espera:'A planta leva dias para nascer' },
     { material:'Sucata de casa: caixas, rolos e tampinhas', criacoes:['marionete','engenhocas'],
-      toque:'Secos e rígidos', agua:'Não usa água', barulho:'Som de tesoura e de papelão', espera:'Fica pronto na hora' },
-    { material:'Argila', criacoes:['ceramica'],
-      toque:'Fria, úmida e pesada', agua:'Usa água para modelar e para limpar', barulho:'Silenciosa', espera:'A peça seca antes de ser pintada e envernizada' } ] }
+      toque:'Secos e rígidos', agua:'Não usa água', barulho:'Som de tesoura e de papelão', espera:'Fica pronto na hora' } ] }
 ];
 const texturaDe = criacaoId => GUIA_TEXTURAS.flatMap(g=>g.linhas).find(l=>l.criacoes.includes(criacaoId));
 
@@ -2283,6 +2297,19 @@ const CENAS = {
     s += c(115,66,3.2,'#fff') + c(133,66,3.2,'#fff') + c(115,66,1.4,INK) + c(133,66,1.4,INK) + `<path d="M116 92 h16" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
     s += `<path d="M112 100 l12 8 l12 -8 l-6 14 h-12 z" fill="#F27B5B"/>`;
     s += rc(160,96,12,34,3,'#fff','stroke="#D5C9B2" stroke-width="1"') + rc(160,96,12,10,3,'#C8463A') + giz(24,100,-14,'#3A9AD9') + giz(180,60,20,'#F5B83D');
+    return s;
+  },
+  mascaras(completo){
+    let s = sombra(100,80);
+    /* máscara de gato de papel cartão, já decorada, com elástico, e canetinhas */
+    const M = '#F3E4C8', B = '#D9C49E', FUNDO = '#F0E8FB';
+    s += `<path d="M48 64 L54 30 L76 50 Q100 44 124 50 L146 30 L152 64 Q156 102 126 108 Q112 110 100 97 Q88 110 74 108 Q44 102 48 64 Z" fill="${M}" stroke="${B}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    s += `<path d="M56 40 L70 52 L58 58 Z M144 40 L130 52 L142 58 Z" fill="#F48FB1"/>`;
+    s += el(80,74,11,8,FUNDO,'stroke="#3E9A75" stroke-width="4"') + el(120,74,11,8,FUNDO,'stroke="#3E9A75" stroke-width="4"');
+    s += `<path d="M94 88 h12 l-6 7 z" fill="#F48FB1"/>` + c(100,60,4,'#3A9AD9') + c(68,96,3,COR[1]) + c(132,96,3,COR[3]) + c(76,60,2.5,COR[0]) + c(124,60,2.5,COR[0]);
+    s += `<path d="M86 94 L58 90 M86 99 L58 102 M114 94 L142 90 M114 99 L142 102" stroke="#9B6BE0" stroke-width="2.4" stroke-linecap="round"/>`;
+    s += `<path d="M48 72 q-20 10 -22 34 M152 72 q20 10 22 34" stroke="${INK}" stroke-width="1.3" fill="none" opacity=".45"/>`;
+    s += giz(30,108,-14,'#3A9AD9') + giz(172,104,18,'#F5B83D');
     return s;
   },
   estrela(completo){
@@ -2612,6 +2639,7 @@ const FOLHA = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 const icone = (d, cor='#0A5272', w=1.8) => `<svg viewBox="0 0 36 36" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONES = {
   bolo:   '<path d="M8 30 H28 V20 H8 Z M6 30 H30 M12 20 V16 M18 20 V15 M24 20 V16"/><path d="M12 13 q-1.5 -2 0 -4 q1.5 2 0 4 Z M18 12 q-1.5 -2 0 -4 q1.5 2 0 4 Z M24 13 q-1.5 -2 0 -4 q1.5 2 0 4 Z"/><path d="M8 24 q2.5 2 5 0 q2.5 2 5 0 q2.5 2 5 0 q2.5 2 5 0"/>',
+  mascara:'<path d="M4 13 Q18 9 32 13 Q32 24 24 25 Q20 25 18 21 Q16 25 12 25 Q4 24 4 13 Z"/><ellipse cx="11.5" cy="17" rx="3" ry="2"/><ellipse cx="24.5" cy="17" rx="3" ry="2"/><path d="M31 12 q3 -5 1 -9 M29 11 q5 -2 5 -7"/>',
   balao:  '<ellipse cx="18" cy="13" rx="8" ry="9.5"/><path d="M16.5 22.5 L18 25 L19.5 22.5 M18 25 q-3 4 0 7 q3 3 0 4"/><path d="M14 10 q1 -3 4 -3.5"/>',
   arvore: '<path d="M18 4 L27 16 H22 L29 26 H7 L14 16 H9 Z M18 26 V32 M14 32 H22"/><path d="M18 1.5 V4"/>',
   ovo:    '<path d="M18 5 C10 5 7 17 7 22 C7 28 12 32 18 32 C24 32 29 28 29 22 C29 17 26 5 18 5 Z"/><path d="M8 19 l4 3 l4 -3 l4 3 l4 -3 l4 3 M9 26 q3 -2 6 0 t6 0 t6 0"/>',
@@ -2887,7 +2915,7 @@ function abrirColecao(chave){
   else if (tipo==='completos'){ titulo='Presentear'; desc='As versões completas: mais material, guia com projetos e caixa com a nossa marca.'; lista=PRODUTOS.filter(p=>p.versao==='completo'); }
   else if (tipo==='minis'){ titulo='Criar'; desc='Os kits de lembrancinha: uma criação para cada convidado, na quantidade que você precisar. A partir de 6 de cada kit e 12 no pedido.'; lista=PRODUTOS.filter(p=>p.versao==='mini' && !p.porUnidade); }
   else if (tipo==='faixa'){ const f = FAIXAS.find(x=>x.id===valor); titulo=faixaTxt(f); desc=f.texto; lista=PRODUTOS.filter(p=>{ const cr = criacaoDe(p); return !cr.linha && cr.idade>=f.de && cr.idade<=f.ate; }); }
-  else if (tipo==='sensorial'){ titulo='Sentir'; desc='Materiais que só existem nesta área, cada um com uma textura: areia mágica, que escorre e molda; massa de EVA, que seca e vira uma peça leve; e massa de modelar, macia e elástica.'; lista=[...SENSORIAIS, ...PRODUTOS.filter(p=>p.sensorial)]; }
+  else if (tipo==='sensorial'){ titulo='Sentir'; desc='Materiais que só existem nesta área, cada um com uma textura: areia mágica, que escorre e molda; massa de EVA, que seca e vira uma peça leve; massa de modelar, macia e elástica; e argila, fria e pesada, para a primeira peça de cerâmica.'; lista=[...SENSORIAIS, ...PRODUTOS.filter(p=>p.sensorial)]; }
   else if (tipo==='oc'){ const o = OCASIOES.find(x=>x.id===valor); titulo=o.nome; desc=o.sub+'.'; lista=(o.produtos||[]).map(prod);
     if (lista.length===1 && lista[0]){ abrirProduto(lista[0].id); return; } }   // data com um kit só: abre direto a página dele
   else if (tipo==='busca'){
@@ -2901,7 +2929,7 @@ function abrirColecao(chave){
     desc = valor==='topo-bolo' ? 'Monte o seu topo de bolo: escolha as peças que quer, cada uma no seu palito de bambu. Depois do pedido e pagamento, você recebe a arte para aprovar.'
       : valor==='varal' ? 'Varais de bandeirinhas com a frase e a cor que você escolher. Uma bandeirinha para cada letra.'
       : `${valor==='caixas' ? 'Caixas' : valor==='toppers' ? 'Toppers' : (MOSTRAR_VARAL ? 'Caixas, toppers e varais' : 'Caixas e toppers')} com o rostinho da criança, em pacotes de 12, 24 ou 36. Depois do pedido e pagamento, você manda a foto pelo WhatsApp e recebe a arte para aprovar.`; }
-  else { titulo='Todos os kits'; desc='As nove criações. Nas lembrancinhas, a partir de 6 de cada kit e 12 no pedido.'; lista=PRODUTOS.filter(p=>!['afetiva','cuidar'].includes(p.versao)); }
+  else { titulo='Todos os kits'; desc='Uma criação para cada idade. Nas lembrancinhas, a partir de 6 de cada kit e 12 no pedido.'; lista=PRODUTOS.filter(p=>!['afetiva','cuidar'].includes(p.versao)); }
   lista = lista.filter(Boolean);
   $('col-titulo').textContent = titulo; $('col-crumb').textContent = tipo==='busca' ? 'Busca' : titulo; $('col-desc').textContent = desc;
   $('col-extra').hidden = tipo!=='sensorial';
