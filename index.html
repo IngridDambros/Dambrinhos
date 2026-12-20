@@ -724,11 +724,11 @@
         <div class="banner-art" id="natal-art" aria-hidden="true"></div>
         <div>
           <p class="eyebrow">Edição especial de Natal</p>
-          <h2>Cartões de Natal feitos pela criança, para presentear quem ela ama.</h2>
-          <p>Dez cartões com as peças já cortadas, envelopes e manual ilustrado. Tudo chega pronto para montar, sem precisar imprimir nem recortar. Vendido por unidade, para dar de presente.</p>
+          <h2>Cartões e enfeites de Natal feitos pela criança.</h2>
+          <p>Dez cartões para presentear quem ela ama, ou três enfeites de madeira para pintar e pendurar na árvore, Natal após Natal. Tudo chega pronto, sem precisar imprimir nem recortar. Vendidos por unidade, para dar de presente.</p>
           <div class="hero-ctas" style="margin-top:0">
-            <button class="cta" type="button" data-pid="estrela-mini">Ver o kit de Natal</button>
-            
+            <button class="cta" type="button" data-pid="estrela-mini">Ver os cartões</button>
+            <button class="btn-out" type="button" data-pid="enfeites-mini">Ver os enfeites</button>
           </div>
         </div>
       </div>
@@ -1345,6 +1345,10 @@ const CRIACOES = [
   { id:'estrela', linha:'natal', nome:'Oficina de Cartões', titulo:'Kit Oficina de Cartões de Natal', idade:3, cor:'#C8463A', fundo:'#F8E6E2',
     desc:'Dez cartões de Natal montados pela criança, com as peças já cortadas, para presentear quem ela ama: avós, padrinhos, pais, professora.',
     seguranca:'Sem tesoura: todas as peças já vêm cortadas, a criança só monta e cola. Cola bastão com selo do INMETRO, indicada a partir de 3 anos.' },
+  /* Natal: enfeites de madeira para pintar. Voltaram em 20/12/2026, ao lado da Oficina de Cartões. */
+  { id:'enfeites', linha:'natal', nome:'Enfeites de Natal', titulo:'Kit Enfeites de Natal', idade:3, cor:'#3E9A75', fundo:'#E2F2EA',
+    desc:'Enfeites de madeira para a criança pintar, escrever o nome e o ano e pendurar na árvore, Natal após Natal.',
+    seguranca:'Enfeites de madeira lixados e sem farpas, com cordão para pendurar. Tinta guache com selo do INMETRO, indicada a partir de 3 anos.' },
   { id:'areia', linha:'sensorial', nome:'Areia mágica', titulo:'Kit de areia mágica', idade:3, cor:'#E3A857', fundo:'#FBF1DC',
     desc:'Areia que molda e desmancha nas mãos e não seca: dá para brincar hoje, amanhã e depois.',
     seguranca:'A areia vem lacrada na embalagem do fabricante, com o selo do INMETRO. Não é comestível: brinque sobre uma mesa ou bandeja e guarde no pote fechado.' },
@@ -1641,6 +1645,12 @@ const PRODUTOS = [
     descricao:'Dez cartões de Natal para a criança montar com as próprias mãos e presentear quem ela ama: avós, padrinhos, pais, professora. Cada cartão vem num envelope numerado, com as peças já cortadas, e o manual ilustrado mostra o passo a passo de cada um, do gorro do Papai Noel à rena. A criança só monta e cola, escreve a mensagem dentro do cartão e entrega no mesmo envelope.',
     selos:['Edição de Natal','Peças já cortadas, sem tesoura','10 cartões para presentear'],
     itens:['10 cartões dobrados (10,5 × 14,8 cm), com “Feliz Natal” na frente e linhas para a mensagem por dentro','Peças já cortadas para montar os 10 cartões','10 envelopes numerados','Barbante e lacinhos prontos','1 cola bastão, com selo do INMETRO','Manual ilustrado com o passo a passo de cada cartão'],
+    opcoes:[{nome:'1 kit', n:'001', preco:49.99}] },
+  { id:'enfeites-mini', criacao:'enfeites', versao:'mini', nome:'Enfeites de Natal', cod:'NE-U', porUnidade:true,
+    embalagem:'Caixa branca Dambrinhos com papel de seda', resumo:'Três enfeites de madeira para pintar e pendurar na árvore.',
+    descricao:'Três enfeites de madeira, com cordão para pendurar, três potes de tinta e pincel. A criança pinta do jeito dela, escreve o nome e o ano no verso, e os enfeites vão para a árvore da família ou viram presente para alguém especial. Todo Natal, eles voltam para a árvore.',
+    selos:['Edição de Natal','Enfeites de madeira','Para pendurar todo ano'],
+    itens:['3 enfeites de madeira com cordão (modelos variados: estrela, árvore, sino, anjo ou botinha)','3 potes de tinta guache, lacrados','1 pincel','Cartão com ideias: listras, bolinhas, neve, o nome e o ano'],
     opcoes:[{nome:'1 kit', n:'001', preco:49.99}] },
   { id:'areia-mini', criacao:'areia', versao:'mini', nome:'Areia Mágica', cod:'AM-M',
     embalagem:'Saquinho de algodão cru', resumo:'Areia que molda e não seca, com 10 ideias de brincadeiras.',
@@ -1972,8 +1982,8 @@ const OCASIOES = [
   { id:'ferias',      nome:'Férias',             sub:'Uma horta para cuidar o mês inteiro',            cor:'#DCEBF7', icone:'sol',
     produtos:['horta-mini'], sazonal:true },
   { id:'criancas',    nome:'Dia das Crianças',   sub:'Uma casinha de passarinho para montar e pintar', cor:'#FDE1D3', icone:'balao',  produtos:['casinha-mini'], sazonal:true },
-  { id:'natal',       nome:'Natal',              sub:'Edição especial: 10 cartões para a criança presentear', cor:'#DCEFE2', icone:'arvore',
-    produtos:['estrela-mini'], sazonal:true },
+  { id:'natal',       nome:'Natal',              sub:'Edição especial: cartões e enfeites feitos pela criança', cor:'#DCEFE2', icone:'arvore',
+    produtos:['estrela-mini','enfeites-mini'], sazonal:true },
   { id:'escola',      nome:'Para quem cuida', sub:'Escolas, clínicas, terapeutas e consultórios',         cor:'#EDE4F6', icone:'escola', alvo:'empresas' }
 ];
 /* Cuidar: kits para profissionais (produtos com versao:'cuidar'). Com false, somem a seção da página inicial,
@@ -2452,6 +2462,8 @@ const CENAS = {
   }
 };
 CENAS.biscuit = CENAS.eva;
+/* Enfeites de Natal: a cena das estrelas de madeira pintadas, até ter foto */
+CENAS.enfeites = CENAS.estrela;
 /* Horta das Férias: a mesma cena do kit de botânico com várias plantas, até ter foto */
 CENAS.horta = () => CENAS.botanico(true);
 /* Selo de idade no canto, como o "AGE 4–9" da Sculpd */
