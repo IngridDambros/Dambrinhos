@@ -724,11 +724,11 @@
         <div class="banner-art" id="natal-art" aria-hidden="true"></div>
         <div>
           <p class="eyebrow">Edição especial de Natal</p>
-          <h2>Cartões e enfeites de Natal feitos pela criança.</h2>
-          <p>Dez cartões para presentear quem ela ama, ou três enfeites de madeira para pintar e pendurar na árvore, Natal após Natal. Tudo chega pronto, sem precisar imprimir nem recortar. Vendidos por unidade, para dar de presente.</p>
+          <h2>Enfeites e cartões de Natal feitos pela criança.</h2>
+          <p>Três enfeites de madeira para a criança pintar e pendurar na árvore, Natal após Natal, ou dez cartões para presentear quem ela ama. Tudo chega pronto, sem precisar imprimir nem recortar. Vendidos por unidade, para dar de presente.</p>
           <div class="hero-ctas" style="margin-top:0">
-            <button class="cta" type="button" data-pid="estrela-mini">Ver os cartões</button>
-            <button class="btn-out" type="button" data-pid="enfeites-mini">Ver os enfeites</button>
+            <button class="cta" type="button" data-pid="enfeites-mini">Ver os enfeites</button>
+            <button class="btn-out" type="button" data-pid="estrela-mini">Ver os cartões</button>
           </div>
         </div>
       </div>
@@ -1939,7 +1939,7 @@ const PRODUTOS = [
     opcoes:[{ nome:'1 varal', n:'001', preco:VARAL.preco }] }))
 ];
 
-/* Kits completos (presente) DESATIVADOS por enquanto: o foco é vender em quantidade (festas e "Para quem cuida").
+/* Kits completos (presente) DESATIVADOS por enquanto: o foco é vender em quantidade para festas.
    Os dados continuam guardados acima. Para reativar, apague a linha do PRODUTOS.splice abaixo. */
 PRODUTOS.splice(0, PRODUTOS.length, ...PRODUTOS.filter(p=>p.versao!=='completo'));
 /* Kit de argila DESATIVADO: a área sensorial tem só produtos exclusivos (areia, massa de EVA e massa de modelar).
@@ -1982,13 +1982,14 @@ const OCASIOES = [
   { id:'ferias',      nome:'Férias',             sub:'Uma horta para cuidar o mês inteiro',            cor:'#DCEBF7', icone:'sol',
     produtos:['horta-mini'], sazonal:true },
   { id:'criancas',    nome:'Dia das Crianças',   sub:'Uma casinha de passarinho para montar e pintar', cor:'#FDE1D3', icone:'balao',  produtos:['casinha-mini'], sazonal:true },
-  { id:'natal',       nome:'Natal',              sub:'Edição especial: cartões e enfeites feitos pela criança', cor:'#DCEFE2', icone:'arvore',
-    produtos:['estrela-mini','enfeites-mini'], sazonal:true },
+  { id:'natal',       nome:'Natal',              sub:'Edição especial: enfeites de madeira e cartões feitos pela criança', cor:'#DCEFE2', icone:'arvore',
+    produtos:['enfeites-mini','estrela-mini'], sazonal:true },
   { id:'escola',      nome:'Para quem cuida', sub:'Escolas, clínicas, terapeutas e consultórios',         cor:'#EDE4F6', icone:'escola', alvo:'empresas' }
 ];
 /* Cuidar: kits para profissionais (produtos com versao:'cuidar'). Com false, somem a seção da página inicial,
    o item do menu, o link do rodapé, os kits na busca e o assunto do Dam; os dados ficam guardados. */
-const MOSTRAR_CUIDAR = true;
+/* Desligado em 27/12/2026: foi divulgado, mas não houve procura. O foco agora é a festa. */
+const MOSTRAR_CUIDAR = false;
 /* Para quem cuida — os cartões da página inicial e a coluna "Para quem" do menu.
    quem = completa a mensagem pronta do WhatsApp · foto = imagem do cartão, na pasta fotos/ */
 const CUIDA = [
@@ -2799,8 +2800,10 @@ function renderHome(){
       <span class="img">${img}</span></button>`; }).join('');
   /* Espaço de Natal: só aparece na temporada */
   const hojeN = new Date(), mostrarNatal = hojeN.getMonth() >= 9 && !(hojeN.getMonth()===11 && hojeN.getDate()>25);
-  $('natal-especial').hidden = !mostrarNatal || !prod('estrela-mini');
-  if (mostrarNatal && prod('estrela-mini')) $('natal-art').innerHTML = imagemProduto(prod('estrela-mini'));
+  /* A foto do espaço de Natal é a dos enfeites de madeira pintados pela criança (os cartões ficam no segundo botão) */
+  const natalFoto = prod('enfeites-mini') || prod('estrela-mini');
+  $('natal-especial').hidden = !mostrarNatal || !natalFoto;
+  if (mostrarNatal && natalFoto) $('natal-art').innerHTML = imagemProduto(natalFoto);
   /* Área sensorial na página inicial: um cartão por kit, igual aos das criações */
   $('sens-row').innerHTML = SENSORIAIS.map(p=>{ const cr = criacaoDe(p);
     return `<button type="button" class="cri-card" style="background:${cr.cor}" data-pid="${p.id}">
