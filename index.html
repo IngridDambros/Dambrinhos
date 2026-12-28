@@ -1305,13 +1305,19 @@ const CRIACOES = [
   { id:'marionete', nome:'Marionete', titulo:'Kit de marionete',      idade:7, cor:'#E0864A', fundo:'#FBE9DC',
     desc:'Rolinhos de papelão, barbante e contas de madeira para a criança montar um bichinho que anda pendurado nos fios, e depois fazer mais com os rolinhos de casa.',
     seguranca:'Contas de madeira e barbante: guarde longe de crianças menores de 3 anos. Os rolinhos do kit já vêm furados e a agulha é de plástico, sem ponta. Para furar rolinhos de casa, chame um adulto.' },
+  { id:'pet',      nome:'Meu Pet',   titulo:'Kit meu pet',              idade:7, cor:'#E0864A', fundo:'#FBE9DC',
+    desc:'Lã colorida, olhinhos, feltro e moldes para a criança inventar o próprio bichinho, enrolando a lã numa base de papelão, e depois criar outros com o que tem em casa.',
+    seguranca:'Olhinhos móveis são peças pequenas: guarde longe de crianças menores de 3 anos. Tesoura sem ponta e cola com selo do INMETRO. Para recortar papelão grosso de casa, chame um adulto.' },
   { id:'botanico', nome:'Pequeno botânico', titulo:'Kit pequeno botânico', idade:7, cor:'#6FAF5E', fundo:'#E6F2DF',
     desc:'Semente, terra de fibra de coco e um vasinho biodegradável para plantar, esperar e acompanhar a planta crescer no diário do botânico.',
     seguranca:'Sementes em pacotinho lacrado, de empresa registrada no Ministério da Agricultura. Terra de fibra de coco, vasinho biodegradável. Não é para comer: lave as mãos depois de mexer na terra.' },
   { id:'engenhocas', nome:'Engenhocas', titulo:'Kit de engenhocas',       idade:8, cor:'#E3955A', fundo:'#FBEBDD',
     desc:'Ferramentas de inventor e um caderno de projetos para transformar caixas, rolos e tampinhas de casa em engenhocas que funcionam de verdade.',
     seguranca:'Tesoura sem ponta. Furar tampinhas, cortar garrafa PET ou papelão grosso é sempre tarefa de um adulto.' },
-  { id:'livro',    nome:'Meu Livro', titulo:'Kit meu livro',            idade:9, cor:'#4F8FC9', fundo:'#E3EDF9',
+  { id:'macrame',  nome:'Macramê',   titulo:'Kit de macramê',           idade:8, cor:'#E3955A', fundo:'#FBEBDD',
+    desc:'Cordão de algodão, contas de madeira e uma argola para a criança aprender os primeiros nós de macramê e criar o próprio chaveiro, com rostinho e tudo.',
+    seguranca:'Contas de madeira são peças pequenas: guarde longe de crianças menores de 3 anos. Tesoura sem ponta, própria para crianças.' },
+  { id:'livro',    nome:'Meu Livro', titulo:'Kit meu livro',           idade:9, cor:'#4F8FC9', fundo:'#E3EDF9',
     desc:'Um caderno com espiral, papéis, canetinhas e um roteiro para a criança escrever e ilustrar a própria história e assinar como autora. Do primeiro rabisco ao primeiro livro.',
     seguranca:'Tesoura sem ponta, própria para crianças. Canetinhas e cola com selo do INMETRO.' },
   { id:'jogo',     nome:'Crie seu jogo', titulo:'Kit crie seu jogo',       idade:9, cor:'#5B8FD1', fundo:'#E3EDF9',
@@ -1393,7 +1399,9 @@ const CRIACOES = [
    e a linha equivalente depois de PRODUTOS. */
 /* Botânico desativado em 20/12/2026: a Marionete (7+) entrou no lugar dele na escadinha.
    O plantio continua na Horta das Férias. Para reativar, tire 'botanico' da lista. */
-const CRIACOES_DESATIVADAS = ['jogo','biscuit','botanico'];
+/* Marionete e Engenhocas desativadas em 28/12/2026: o Meu Pet (7+) e o Macramê (8+) entraram no lugar,
+   e o Meu Livro (9+) fecha o ciclo. Para reativar, tire 'marionete' ou 'engenhocas' da lista. */
+const CRIACOES_DESATIVADAS = ['jogo','biscuit','botanico','marionete','engenhocas'];
 CRIACOES.splice(0, CRIACOES.length, ...CRIACOES.filter(cr=>!CRIACOES_DESATIVADAS.includes(cr.id)));
 /* Só as criações da escadinha (1+ a 9+), sem os brinquedos sensoriais */
 const ESCADA = CRIACOES.filter(cr=>!cr.linha);
@@ -1407,7 +1415,7 @@ const FAIXAS = [
   { id:'4-6', de:4, ate:6, titulo:'Mãos mais firmes',
     texto:'A criança já quer fazer sozinha, e o papel vira a matéria-prima: primeiro ela dobra com as mãos, depois recorta e cola, e por fim monta um mosaico peça por peça. Cada kit tem começo, meio e fim, e um prepara o outro. O resultado é uma obra que ela mostra com orgulho.' },
   { id:'7-9', de:7, ate:9, titulo:'Pequenos inventores',
-    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela transforma um rolinho de papelão numa marionete que anda pendurada nos fios, constrói engenhocas que funcionam de verdade e, para fechar o ciclo, escreve e ilustra o próprio livro e assina como autora. Do primeiro rabisco ao primeiro livro: a última obra da escadinha.' }
+    texto:'A criança já lê, escreve e quer fazer sozinha. Agora ela inventa o próprio bichinho enrolando lã numa base de papelão, aprende os primeiros nós de macramê para criar um chaveiro e, para fechar o ciclo, escreve e ilustra o próprio livro e assina como autora. Do primeiro rabisco ao primeiro livro: a última obra da escadinha.' }
 ];
 
 /* Fotos reais: salve o arquivo na pasta fotos/ com o nome abaixo e ele aparece sozinho no lugar da
@@ -1568,6 +1576,19 @@ const PRODUTOS = [
     selos:['Três engenhocas','Papelão e madeira','Caixa reciclável'],
     itens:['Moldes de papelão para 3 engenhocas','Palitos e eixos de madeira','Elásticos','2 espelhos de acrílico seguro para o periscópio','Manual em figuras para cada engenhoca'],
     opcoes:[{nome:'1 kit', n:'001', preco:109}] },
+  /* Meu Pet (7+) e Macramê (8+): no lugar da Marionete e das Engenhocas, desde 28/12/2026 */
+  { id:'pet-mini', criacao:'pet', versao:'mini', nome:'Meu Pet', cod:'PT-M',
+    embalagem:'Saquinho de algodão cru', resumo:'Um bichinho de lã inventado pela própria criança.',
+    descricao:'A criança escolhe o bichinho, enrola a lã colorida na base de papelão e dá vida a ele com olhinhos, orelhas de feltro e patinhas de arame de chenille. O manual traz moldes de gato, cachorro, peixe e passarinho e o "modo inventor", para criar um bicho que ainda não existe com papelão, rolinhos e caixinhas de casa. No fim, ela dá um nome ao pet e preenche a certidão de adoção.',
+    selos:['Usa o que tem em casa','Certidão de adoção','Saquinho reutilizável'],
+    itens:['1 base de papelão já recortada no formato de bichinho','Lã em 3 cores','Olhinhos móveis','Retalhos de feltro para orelhas, rabo e detalhes','2 arames de chenille para as patinhas','1 tesoura sem ponta','1 cola branca','Manual com moldes de 4 bichinhos, o "modo inventor" e a lista "comece a guardar"','Certidão de adoção do pet'],
+    opcoes:pacotes(49.99) },
+  { id:'macrame-mini', criacao:'macrame', versao:'mini', nome:'Macramê', cod:'MC-M',
+    embalagem:'Saquinho de algodão cru', resumo:'Os primeiros nós de macramê num chaveiro feito pela criança.',
+    descricao:'Cordão de algodão em 3 cores, contas de madeira e uma argola de chaveiro. O cartão ensina, em figuras, três nós: o nó de cotovia para prender o cordão na argola, o nó quadrado para trançar o corpo e o nó simples para fechar. A conta grande vira a cabeça e ganha um rostinho desenhado pela criança. O chaveiro vai para a mochila e acompanha a criança todos os dias.',
+    selos:['Três nós em figuras','Cordão de algodão','Saquinho reutilizável'],
+    itens:['Cordão de algodão em 3 cores','1 argola de chaveiro','1 conta de madeira grande para a cabeça','6 contas de madeira pequenas','1 canetinha preta para desenhar o rostinho','1 tesoura sem ponta','Fita crepe para prender o trabalho na mesa','Cartão com os 3 nós em figuras e ideias para outros chaveiros'],
+    opcoes:pacotes(49.99) },
   /* Meu Livro (9+): a última obra da escadinha, desde 20/12/2026 */
   { id:'livro-mini', criacao:'livro', versao:'mini', nome:'Meu Livro', cod:'LV-M',
     embalagem:'Saquinho de algodão cru', resumo:'Um livro de verdade, escrito e ilustrado pela criança.',
@@ -2099,6 +2120,8 @@ const GUIA_TEXTURAS = [
       toque:'Fibrosa e áspera, úmida depois de regar', agua:'Usa água para regar', barulho:'Silenciosa', espera:'A planta leva dias para nascer' },
     { material:'Caderno, canetinhas e papéis para colar', criacoes:['livro'],
       toque:'Seco: papel liso e fita adesiva', agua:'Não usa água', barulho:'Som de canetinha e de papel', espera:'Uma página de cada vez, no ritmo da criança' },
+    { material:'Lã e cordão de algodão', criacoes:['pet','macrame'],
+      toque:'Macios e fofinhos: a lã por cima do papelão firme e o cordão trançado nos dedos', agua:'Não usa água', barulho:'Silenciosos', espera:'Fica pronto na hora' },
     { material:'Sucata de casa: caixas, rolos e tampinhas', criacoes:['marionete','engenhocas'],
       toque:'Secos e rígidos', agua:'Não usa água', barulho:'Som de tesoura e de papelão', espera:'Fica pronto na hora' } ] }
 ];
@@ -2395,6 +2418,42 @@ const CENAS = {
     s += c(x+28,68,4.5,'#fff') + c(x+29,68,2,INK) + c(x+40,78,3.2,INK);
     s += `<path d="M${x+32} 86 q4 14 10 12 q4 -2 0 -12 z" fill="#F48FB1"/>`;
     if (!completo) s += saquinho(170,40);
+    return s;
+  },
+  pet(completo){
+    let s = sombra(100,80);
+    if (completo) s += caixa(164,56);
+    /* gatinho de papelão enrolado em lã colorida, com olhinhos, orelhas de feltro e patinhas de chenille */
+    const x = completo?78:90, y = 96, LA = ['#F27B5B','#F5B83D','#4CB38A'];
+    s += `<path d="M${x+30} ${y+10} q24 -4 22 -30" stroke="${LA[1]}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${x-18} ${y+30} v16 M${x-6} ${y+30} v16 M${x+8} ${y+30} v16 M${x+20} ${y+30} v16" stroke="${COR[4]}" stroke-width="4" stroke-linecap="round"/>`;
+    s += el(x,y+12,34,22,KRAFT);
+    s += [0,1,2,3,4,5,6,7].map(k=>`<path d="M${x-30+k*8} ${y-6+Math.abs(k-3.5)*1.6} q2 18 0 36" stroke="${LA[Math.floor(k/3)%3]}" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('');
+    s += c(x-30,y-16,20,KRAFT);
+    s += `<path d="M${x-46} ${y-28} l4 -20 l12 12 z M${x-26} ${y-34} l10 -16 l6 18 z" fill="${COR[5]}"/>`;
+    s += c(x-37,y-18,5,'#fff','stroke="#2B2235" stroke-width=".8"') + c(x-36,y-17,2.4,INK) + c(x-23,y-18,5,'#fff','stroke="#2B2235" stroke-width=".8"') + c(x-22,y-17,2.4,INK);
+    s += `<path d="M${x-33} ${y-8} q3 3 6 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/>` + c(x-30,y-10,2,'#F48FB1');
+    /* novelo de lã */
+    s += c(completo?140:150,134,11,LA[0]) + `<path d="M${completo?131:141} 128 q9 8 18 0 M${completo?132:142} 138 q8 -10 16 2" stroke="#fff" stroke-width="1.4" fill="none" opacity=".6"/>`;
+    if (!completo) s += saquinho(170,40);
+    return s;
+  },
+  macrame(completo){
+    let s = sombra(100,80);
+    if (completo) s += caixa(164,56);
+    /* chaveiro de macramê: argola, cabeça de conta de madeira com rostinho e corpo de nós quadrados */
+    const x = completo?80:92, CRU = '#F3EAD7', CRU_E = '#D9CBB0', CO = [COR[3],COR[0]];
+    s += c(x,30,11,'none','stroke="#A7A9AD" stroke-width="3.5"');
+    s += `<path d="M${x-4} 40 V52 M${x+4} 40 V52" stroke="${CRU_E}" stroke-width="3" stroke-linecap="round"/>`;
+    s += c(x,62,12,MADEIRA) + c(x-4,60,1.6,INK) + c(x+4,60,1.6,INK) + `<path d="M${x-4} 65 q4 4 8 0" stroke="${INK}" stroke-width="1.3" fill="none" stroke-linecap="round"/>` + c(x-7,65,2,'#F48FB1','opacity=".7"') + c(x+7,65,2,'#F48FB1','opacity=".7"');
+    for (let k=0;k<5;k++){ const yy = 78+k*10, f = CO[k%2];
+      s += el(x,yy+4,11,5.5,f) + `<path d="M${x-9} ${yy+4} q9 4 18 0" stroke="#fff" stroke-width="1" fill="none" opacity=".5"/>`; }
+    s += `<path d="M${x-6} 128 q-4 10 -6 16 M${x-2} 128 v18 M${x+2} 128 v18 M${x+6} 128 q4 10 6 16" stroke="${CRU_E}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+    s += c(x-2,132,3.2,MADEIRA_ESC) + c(x+4,134,3.2,MADEIRA_ESC);
+    /* meadas de cordão */
+    const mx = completo?130:146;
+    s += el(mx,132,14,8,CRU,`stroke="${CRU_E}" stroke-width="1.2"`) + el(mx+6,118,12,7,COR[3]) + el(mx-4,106,10,6,COR[0]);
+    if (!completo) s += saquinho(34,52);
     return s;
   },
   livro(completo){
@@ -2855,7 +2914,7 @@ function renderHome(){
   $('sens-produtos').innerHTML = SENSORIAIS.map(cardProduto).join('');
   $('sens-intro').textContent = SENSORIAL.intro;
   $('guia-corpo').innerHTML = GUIA_TEXTURAS.map(g=>`<tr class="grupo"><th scope="colgroup" colspan="${GUIA_COLUNAS.length+1}">${esc(g.grupo)}</th></tr>`
-    + g.linhas.map(l=>{
+    + g.linhas.filter(l=>PRODUTOS.some(p=>l.criacoes.includes(p.criacao))).map(l=>{
         const kits = PRODUTOS.filter(p=>l.criacoes.includes(p.criacao)).map(p=>`<button type="button" data-pid="${p.id}">${esc(p.nome)}</button>`).join(', ');
         return `<tr><th scope="row">${esc(l.material)}${kits?`<span class="kits">${kits}</span>`:''}</th>`
           + GUIA_COLUNAS.map(([k,rot])=>`<td data-l="${rot}">${esc(l[k])}</td>`).join('') + `</tr>`; }).join('')).join('');
